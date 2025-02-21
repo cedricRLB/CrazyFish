@@ -1,35 +1,35 @@
 extends Control
 
-var loadingScreen = preload("res://loadingScreen/loadingScreen.tscn")
+var loadingScreen = preload("res://loadingScreen/LoadingScreen.tscn")
 
-var oldActualScene = null
-var actualSceneInstance = null
+var old_actual_scene = null
+var actual_scene_instance = null
 
 func _ready():
 	#AudioManager.killMusics()
-	actualSceneInstance = loadingScreen.instantiate()
-	self.add_child(actualSceneInstance)
+	actual_scene_instance = loadingScreen.instantiate()
+	self.add_child(actual_scene_instance)
 
 
-func swichToScene(sceneName):
-	var finalScene = null
-	match sceneName:
+func swichToScene(scene_name):
+	var final_scene = null
+	match scene_name:
 		"game":
-			finalScene = get("gameScene")
+			final_scene = get("gameScene")
 		"landing":
-			finalScene = get("mainMenu")
-	if(finalScene):
-		#AudioManager.killMusics()
-		oldActualScene = actualSceneInstance
-		actualSceneInstance = finalScene.instantiate()
-		actualSceneInstance.hide()
-		self.add_child(actualSceneInstance)
-		#var transInstance = transition.instantiate()
-		#self.add_child(transInstance)
+			final_scene = get("mainMenu")
+	if(final_scene):
+		#AudioManager.kill_musics()
+		old_actual_scene = actual_scene_instance
+		actual_scene_instance = final_scene.instantiate()
+		actual_scene_instance.hide()
+		self.add_child(actual_scene_instance)
+		#var trans_instance = transition.instantiate()
+		#self.add_child(trans_instance)
 	else:
-		print("error: scene " + sceneName + " not found")
+		print("error: scene " + scene_name + " not found")
 
 func halfTransitionned():
-	if oldActualScene:
-		oldActualScene.queue_free()
-	actualSceneInstance.show()
+	if old_actual_scene:
+		old_actual_scene.queue_free()
+	actual_scene_instance.show()

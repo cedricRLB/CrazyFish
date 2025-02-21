@@ -1,10 +1,10 @@
 extends Node
 
-var arrayActiveMusics = []
+var array_active_musics = []
 
-func playSFX(strStream, p_pitch_scale = null) -> void:
+func play_SFX(str_stream, p_pitch_scale = null) -> void:
 	var instance = AudioStreamPlayer2D.new()
-	instance.stream = load(strStream)
+	instance.stream = load(str_stream)
 	add_child(instance)
 	if !GS.save_dict["opt_sfx"]:
 		instance.volume_db = -80
@@ -12,31 +12,31 @@ func playSFX(strStream, p_pitch_scale = null) -> void:
 		instance.pitch_scale = p_pitch_scale
 	instance.play()
 
-func playMusic(strStream, p_pitch_scale = null) -> void:
+func play_music(str_stream, p_pitch_scale = null) -> void:
 	var instance = AudioStreamPlayer2D.new()
-	instance.stream = load(strStream)
+	instance.stream = load(str_stream)
 	add_child(instance)
 	if !GS.save_dict["opt_music"]:
 		instance.volume_db = -80
 	if p_pitch_scale != null:
 		instance.pitch_scale = p_pitch_scale
 	instance.play()
-	arrayActiveMusics.push_back(instance)
+	array_active_musics.push_back(instance)
 
-func killMusics():
-	for i in arrayActiveMusics:
+func kill_musics():
+	for i in array_active_musics:
 		if is_instance_valid(i):
 			i.queue_free()
-			arrayActiveMusics.erase(i)
+			array_active_musics.erase(i)
 		else:
-			arrayActiveMusics.erase(i)
+			array_active_musics.erase(i)
 
-func muteMusics():
-	for i in arrayActiveMusics:
+func mute_music():
+	for i in array_active_musics:
 		if is_instance_valid(i):
 			i.volume_db = -80
 
-func unmuteMusics():
-	for i in arrayActiveMusics:
+func unmute_music():
+	for i in array_active_musics:
 		if is_instance_valid(i):
 			i.volume_db = 0
