@@ -1,6 +1,6 @@
 extends Node
 
-var SAVE_PATH = "user://CrazyFishData.save"
+const SAVE_PATH = "user://CrazyFishData.save"
 
 var save_dict = {
 	"opt_sfx" : true,
@@ -10,8 +10,12 @@ var save_dict = {
 
 var has_ad_block = null;
 
+const range_letters = ["", "K", "M", "B", "T"]
+
+
 func _ready():
 	read()
+
 
 func read():
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -30,12 +34,14 @@ func read():
 		
 		data_file.close()
 
+
 func save():
 	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	data_file.store_var(save_dict)
 	#TODO
 	#GPSS.save_player_data()
 	data_file.close()
+
 
 func setScore(p_score):
 	if(typeof(p_score) != TYPE_INT):
@@ -46,17 +52,19 @@ func setScore(p_score):
 		#GPSS.submitScore(p_score)
 		save()
 
+
 func get_score():
 	return save_dict["best_score"]
 
+
 func set_google_user(is_google_user):
 	save_dict["is_google_user"] = is_google_user
-
-var range_letters = ["", "K", "M", "B", "T"]
+	
 
 func convert_to_metric_string(int_score):
 	var rangee = 0
 	return rec_number_rangee(int_score, rangee)
+
 
 func rec_number_rangee(int_score, range):
 	int_score = int(int_score)

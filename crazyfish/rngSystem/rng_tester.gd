@@ -9,5 +9,5 @@ func _on_button_pressed() -> void:
 
 
 func _on_button_1000_pressed() -> void:
-	var dict_res = rng_system.rollMultiple()
+	var dict_res = rng_system.roll_multiple()
 	$Label2.text = str(dict_res)
