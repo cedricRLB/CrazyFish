@@ -1,3 +1,15 @@
 # Godot 4+ specific ignores
 .godot/
-/android/
+*.apk
+*.aab
+*.import
+.import/
+/gdextension_interface.h
+extension_api.json
+logs/
+bin
+*.gen.*
+compile_commands.json
+platform/windows/godot_res.res
+android/build/
+!addons/IronSourceGodot/bin
