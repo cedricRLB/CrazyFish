@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccx48pq4nim3x"]
+
+[ext_resource type="Script" path="res://rngSystem/rng_tester.gd" id="1_j2tg1"]
+
+[node name="RngTester" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j2tg1")
+
+[node name="Label" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 246.0
+grow_horizontal = 2
+theme_override_font_sizes/bold_italics_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+theme_override_font_sizes/mono_font_size = 50
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = " "
+
+[node name="Button" type="Button" parent="Label"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+offset_right = 253.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "ROLL FISH"
+
+[node name="Label2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.109
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.939987
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/bold_italics_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+theme_override_font_sizes/mono_font_size = 50
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = " "
+
+[node name="Button1000" type="Button" parent="Label2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+offset_right = 253.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "ROLL 1000 FISH"
+
+[connection signal="pressed" from="Label/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Label2/Button1000" to="." method="_on_button_1000_pressed"]
