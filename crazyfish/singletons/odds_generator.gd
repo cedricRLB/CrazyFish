@@ -2,18 +2,6 @@ extends Node
 
 var odds_array = []
 
-var SAVE_PATH = "res://odds.txt"
-
-const FISH_BY_RARITY = [
-	["GOLDFISH", "FISH", "LONGFOOT"],
-	["SALOMON", "STICKFISH", "WHEELFISH"],
-	["SWORDFISH", "CLOWNFISH", "SHARP_SHARK"],
-	["NIGGAFISH", "SAWFISH", "BIRDFISH"],
-	["SKATEFISH"],
-	["BIKEFISH"],
-	["FATASSFISH"]
-]
-
 var COMMON = Rarity.new("common", 0.58, 0.25)
 var UNCOMMON = Rarity.new("uncommon", 0.21, 0.24)
 var RARE = Rarity.new("rare", 0.109, 0.2)
@@ -32,29 +20,23 @@ var RARITIES = [
 	CRAZY_MAD
 ] 
 
-var I = Rank.new("I", 0.6, 1)
-var II = Rank.new("II", 0.25, 1.2)
-var III = Rank.new("III", 0.1, 1.5)
-var IV = Rank.new("IV", 0.049, 2)
-var V = Rank.new("V", 0.001, 5)
+var I = Rank.new("I", 0.6, 0.4, 1)
+var II = Rank.new("II", 0.25, 0.25, 1.2)
+var III = Rank.new("III", 0.1, 0.15, 1.5)
+var IV = Rank.new("IV", 0.049, 0.19, 2)
+var V = Rank.new("V", 0.001, 0.01, 5)
 
 var RANKS = [I, II, III, IV, V]
 
-func _ready() -> void:
-	define_fishs()
-	if Rarity.odd_sum != 1:
-		print("total rarity odds does not sum up to 1 but " + str(Rarity.odd_sum))
-	if Rarity.odd_max_sum != 1:
-		print("total rarity max odds does not sum up to 1 but " + str(Rarity.odd_max_sum))
-	for i in RARITIES:
-		if i.get_total_fish_odds() != 1:
-			print("total " + i.name + " fishs odds does not sum up to 1 but " + str(Rarity.odd_sum))
-	save()
+var LUCKS
 
-func save():
-	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	data_file.store_string(str(RARITIES))
-	data_file.close()
+func _ready() -> void:
+	LUCKS = Lucks.new()
+	define_fishs()
+	if str(Rarity.odd_sum) != str(1):
+		push_error("total rarity odds does not sum up to 1 but " + str(Rarity.odd_sum))
+	if str(Rarity.odd_max_sum) != str(1):
+		push_error("total rarity max odds does not sum up to 1 but " + str(Rarity.odd_max_sum))
 
 func define_fishs():
 	Fish.new("goldfish", 1, "res://icon.svg", "res://assets/models/proto-poisson.glb", COMMON, 0.7)

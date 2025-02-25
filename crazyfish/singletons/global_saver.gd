@@ -3,13 +3,13 @@ extends Node
 const SAVE_PATH = "user://CrazyFishData.save"
 const SAVE_INVENTORY_PATH = "user://CrazyFishInventory.save"
 
+signal inventory_fetched
+signal data_fetched
+
 var save_dict = {
 	"opt_sfx" : true,
 	"opt_music" : true,
-	"is_google_user" : false,
-	"luck_rarity" : 0.0,
-	"luck_fish" : 0.0,
-	"luck_rank" : 0.0
+	"is_google_user" : false
 }
 
 var fishs_dict = {
@@ -24,28 +24,26 @@ func _ready():
 	read()
 	read_inventory()
 
+func get_luck_rarity():
+	if save_dict["luck_rarity_level"]:
+		return save_dict["luck_rarity_level"]
+	else:
+		return 0
+
 func read():
 	if not FileAccess.file_exists(SAVE_PATH):
 		save()
 	else:
 		var data_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-		var data = data_file.get_var()
-		if(data.has("opt_sfx")):
-			save_dict["opt_sfx"] = data["opt_sfx"]
-		else:
-			save_dict["opt_sfx"] = true
-		if(data.has("opt_music")):
-			save_dict["opt_music"] = data["opt_music"]
-		else:
-			save_dict["opt_music"] = true
+		save_dict = data_file.get_var()
 		
 		data_file.close()
+		data_fetched.emit()
+		print(save_dict)
 
 func save():
 	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	data_file.store_var(save_dict)
-	#TODO
-	#GPSS.save_player_data()
 	data_file.close()
 
 
@@ -57,6 +55,7 @@ func read_inventory():
 		fishs_dict = data_file.get_var()
 		
 		data_file.close()
+		inventory_fetched.emit()
 
 func save_inventory():
 	var data_file = FileAccess.open(SAVE_INVENTORY_PATH, FileAccess.WRITE)

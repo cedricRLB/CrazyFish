@@ -42,7 +42,8 @@ anchors_preset = -1
 anchor_top = 0.109
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 0.939987
+offset_top = -5.06
+offset_bottom = -301.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/bold_italics_font_size = 50
@@ -64,5 +65,31 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 50
 text = "ROLL 1000 FISH"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.873
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.179932
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="luck1" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 50
+text = "Luck lvl 1"
+autowrap_mode = 3
+
+[node name="luck3" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 50
+text = "Luck lvl 3"
+autowrap_mode = 3
+
 [connection signal="pressed" from="Label/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Label2/Button1000" to="." method="_on_button_1000_pressed"]
+[connection signal="pressed" from="HBoxContainer/luck1" to="." method="_on_luck_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/luck3" to="." method="_on_luck_3_pressed"]

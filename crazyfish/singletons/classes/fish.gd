@@ -1,10 +1,16 @@
 class_name Fish
 
+static var odd_sum: float = 0.0
+static var odd_max_sum: float = 0.0
+static var computed_odd_sum: float = 0.0
+var odd: float = 0.0
+var max_luck_odd: float = 0.0
+var computed_odd: float = 0.0
+
 var name: String = "blank"
-var revenue: float = 1
+var revenue: float = 1.0
 var texture: String = "blank"
 var model: String = "blank"
-var odd: float = 0.0
 var rarity: Rarity
 var rank: Rank
 
