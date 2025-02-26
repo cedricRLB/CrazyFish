@@ -37,6 +37,7 @@ func roll() -> String:
 	if fish == null || rank == null:
 		print("error")
 		return "error"
+	ODDS_GEN.INVENTORY.add_fish(fish)
 	return "you got a [color=blue]" + fish.rarity.name + " " + fish.name + "[/color] RANK [color=red]" + rank.name  + "[/color] | 1 in " + str(roundf(1/fish.get_total_odd()))
 
 

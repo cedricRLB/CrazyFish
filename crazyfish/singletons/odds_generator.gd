@@ -30,8 +30,11 @@ var RANKS = [I, II, III, IV, V]
 
 var LUCKS
 
+var INVENTORY
+
 func _ready() -> void:
 	LUCKS = Lucks.new()
+	INVENTORY = Inventory.new()
 	define_fishs()
 	if str(Rarity.odd_sum) != str(1):
 		push_error("total rarity odds does not sum up to 1 but " + str(Rarity.odd_sum))

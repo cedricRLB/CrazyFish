@@ -13,6 +13,7 @@ var texture: String = "blank"
 var model: String = "blank"
 var rarity: Rarity
 var rank: Rank
+var unique_trait: Trait
 
 func _init(p_name: String, p_revenue: float, p_texture: String, p_model: String, p_rarity: Rarity, p_odd: float):
 	name = p_name
