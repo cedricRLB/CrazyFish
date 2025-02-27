@@ -20,11 +20,11 @@ var RARITIES = [
 	CRAZY_MAD
 ] 
 
-var I = Rank.new("I", 0.6, 0.4, 1)
-var II = Rank.new("II", 0.25, 0.25, 1.2)
-var III = Rank.new("III", 0.1, 0.15, 1.5)
-var IV = Rank.new("IV", 0.049, 0.19, 2)
-var V = Rank.new("V", 0.001, 0.01, 5)
+var I = Rank.new("I", 0.6, 0.4, 1, 1)
+var II = Rank.new("II", 0.25, 0.25, 1.2, 1.1)
+var III = Rank.new("III", 0.1, 0.15, 1.5, 1.2)
+var IV = Rank.new("IV", 0.049, 0.19, 2, 1.3)
+var V = Rank.new("V", 0.001, 0.01, 5, 1.5)
 
 var RANKS = [I, II, III, IV, V]
 
