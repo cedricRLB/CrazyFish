@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Rarity" load_steps=2 format=3 uid="uid://co5xfpspknc3i"]
+
+[ext_resource type="Script" path="res://singletons/resources/rarities/class/rarity.gd" id="1_o25jc"]
+
+[resource]
+script = ExtResource("1_o25jc")
+odd = 0.21
+max_luck_odd = 0.24
+name = "uncommon"

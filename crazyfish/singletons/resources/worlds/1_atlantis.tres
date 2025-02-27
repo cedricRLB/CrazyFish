@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="World" load_steps=2 format=3 uid="uid://dwfqafkmij4m4"]
+
+[ext_resource type="Script" path="res://singletons/resources/worlds/class/world.gd" id="1_2njh2"]
+
+[resource]
+script = ExtResource("1_2njh2")
+name = "atlantis"
+price = 10000.0
+travel_price = 500.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Rank" load_steps=2 format=3 uid="uid://ucmfqqhdbujw"]
+
+[ext_resource type="Script" path="res://singletons/resources/ranks/class/rank.gd" id="1_w7uja"]
+
+[resource]
+script = ExtResource("1_w7uja")
+name = "IV"
+odd = 0.049
+max_luck_odd = 0.19
+revenue_multiplicator = 2.0
+size_multiplicator = 1.6

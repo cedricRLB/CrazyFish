@@ -1,22 +1,22 @@
 class_name Fish
 extends Resource
 
-static var odd_sum: float = 0.0
+@export var world_index: ODDS_GEN.WORLDS_NAMES = ODDS_GEN.WORLDS_NAMES.LIGHTHOUSE
+@export var rarity_index: ODDS_GEN.RARITIES_NAMES = ODDS_GEN.RARITIES_NAMES.COMMON
 @export var odd: float = 0.0
 @export var name: String = "blank"
 @export var revenue: float = 1.0
-@export var texture: String = "blank"
+@export var texture: Texture2D
+
 var world_of_origin: World
+
 var rarity: Rarity
 var rank: Rank
 var unique_trait: Trait
 
-func _init(p_name: String, p_revenue: float, p_texture: String, p_rarity: Rarity, p_odd: float):
-	name = p_name
-	revenue = p_revenue
-	texture = p_texture
-	rarity = p_rarity
-	odd = p_odd
+func _init():
+	rarity = ODDS_GEN.RARITIES[rarity_index]
+	world_of_origin = ODDS_GEN.WORLDS[world_index]
 	rarity.add_fish(self)
 
 func set_rank(p_rank: Rank):
