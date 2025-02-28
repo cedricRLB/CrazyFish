@@ -54,12 +54,7 @@ func roll_rarity() -> Rarity:
 func roll_fish(p_rarity: Rarity) -> Fish:
 	var roll_result = randf()
 	var odd_count = 0.0
-	for f in p_rarity.fishs:
-		odd_count += f.odd
-		if roll_result <= odd_count : # alors il s'agit de la raretée tirée
-			return f
-	print("error fish rng")
-	return p_rarity.fishs.front()
+	return p_rarity.fishs.pick_random()
 
 func roll_rank():
 	var roll_result = randf()

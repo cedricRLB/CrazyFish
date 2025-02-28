@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Trait" load_steps=2 format=3 uid="uid://cab4nwk3m1888"]
+
+[ext_resource type="Script" path="res://singletons/resources/traits/class/trait.gd" id="1_1453j"]
+
+[resource]
+script = ExtResource("1_1453j")
+name = "stinky"
+revenue_multiplicator = 1.2
+path_particles = ""
+odd = 0.005
+max_luck_odd = 0.015

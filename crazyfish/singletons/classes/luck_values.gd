@@ -16,18 +16,21 @@ static var luck_trait_level_temp: int = 0
 
 static func _init() -> void:
 	read()
+	compute_actual_rarities_odds()
+	compute_actual_ranks_odds()
+	compute_actual_traits_odds()
 
 static func increment_luck(property: StringName) -> bool:
 	match property:
 		"rarity":
 			luck_rarity_level += 1
-			#compute_actual_rarities_odds()
+			compute_actual_rarities_odds()
 		"rank":
 			luck_rank_level += 1
-			#compute_actual_rank_odds()
+			compute_actual_ranks_odds()
 		"trait":
 			luck_trait_level += 1
-			#compute_actual_trait_odds()
+			compute_actual_traits_odds()
 		_:
 			print("invalid property " + property + " on function luck_values::increment_luck()")
 			return false
@@ -49,10 +52,10 @@ static func compute_luck_for_trait(p_trait : Trait):
 	var value = p_trait.odd * (1 - alpha) + p_trait.max_luck_odd * alpha
 	return value
 
-static func compute_actual_rarities_odds(actual_world: World):
+static func compute_actual_rarities_odds():
 	print("RARITIES ODDS FOR CURRENT LUCK LEVEL :")
 	var total = 0.0
-	for r in actual_world.RARITIES:
+	for r in ODDS_GEN.RARITIES:
 		var computed_odd = compute_luck_for_rarity(r)
 		r.computed_odd = computed_odd
 		print(r.name + " odd: " + str(computed_odd))
@@ -61,10 +64,10 @@ static func compute_actual_rarities_odds(actual_world: World):
 	if str(total) != "1":
 		push_error("total computed odds does not sum up to 1 but " + str(total))
 
-static func compute_actual_ranks_odds(actual_world: World):
+static func compute_actual_ranks_odds():
 	print("RANK ODDS FOR CURRENT LUCK LEVEL :")
 	var total = 0.0
-	for r in actual_world.RANKS:
+	for r in ODDS_GEN.RANKS:
 		var computed_odd = compute_luck_for_rank(r)
 		r.computed_odd = computed_odd
 		print(r.name + " odd: " + str(computed_odd))
@@ -73,10 +76,10 @@ static func compute_actual_ranks_odds(actual_world: World):
 	if str(total) != "1":
 		push_error("total computed odds does not sum up to 1 but " + str(total))
 
-static func compute_actual_traits_odds(actual_world: World):
-	print("RANK ODDS FOR CURRENT LUCK LEVEL :")
+static func compute_actual_traits_odds():
+	print("TRAIT ODDS FOR CURRENT LUCK LEVEL :")
 	var total = 0.0
-	for t in actual_world.TRAITS:
+	for t in ODDS_GEN.TRAITS:
 		var computed_odd = compute_luck_for_trait(t)
 		t.computed_odd = computed_odd
 		print(t.name + " odd: " + str(computed_odd))

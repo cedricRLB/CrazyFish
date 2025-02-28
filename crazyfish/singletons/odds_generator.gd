@@ -36,6 +36,19 @@ var ATLANTIS: World = load("res://singletons/resources/worlds/1_atlantis.tres")
 var NUCLEAR_SEA: World = load("res://singletons/resources/worlds/2_nuclear_sea.tres")
 
 var WORLDS: Array[World] = [LIGHTHOUSE, ATLANTIS, NUCLEAR_SEA]
+###########
+
+########### Traits
+enum TRAITS_NAMES {NONE, STINKY, SHINY, GOLD, GLITTERY}
+
+var NONE: Trait = load("res://singletons/resources/traits/none.tres")
+var STINKY: Trait = load("res://singletons/resources/traits/stinky.tres")
+var SHINY: Trait = load("res://singletons/resources/traits/shiny.tres")
+var GOLD: Trait = load("res://singletons/resources/traits/gold.tres")
+var GLITTERY: Trait = load("res://singletons/resources/traits/glittery.tres")
+
+var TRAITS = [NONE, STINKY, SHINY, GOLD, GLITTERY]
+###########
 
 var LUCKS
 
@@ -46,3 +59,6 @@ var CURRENT_WORLD = null
 func _ready() -> void:
 	LUCKS = Lucks.new()
 	INVENTORY = Inventory.new()
+
+func set_world():
+	CURRENT_WORLD = LIGHTHOUSE

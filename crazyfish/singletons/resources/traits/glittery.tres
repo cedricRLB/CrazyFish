@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Trait" load_steps=2 format=3 uid="uid://ckpvr8ciuiiiw"]
+
+[ext_resource type="Script" path="res://singletons/resources/traits/class/trait.gd" id="1_rqnfd"]
+
+[resource]
+script = ExtResource("1_rqnfd")
+name = "glittery"
+revenue_multiplicator = 2.0
+path_particles = ""
+odd = 0.005
+max_luck_odd = 0.015
