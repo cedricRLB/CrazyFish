@@ -13,8 +13,8 @@ const EXCLUSIVE_FISH_NAMES = [ #### ONLY CRAZY_FISH RARITY
 	["Kraken"]
 ]
 
-const PREFIXES = [
-	["Hammer", "Wheel", "Chair",  "Burger", "Dynamite",  "Toilet"],
+const PREFIXES = [ ### 11 prefix total; 3 COMMON, 2 UNCOMMON, 2 RARE, 2 EPIC, 1 LEGENDARY, 1 INSANE
+	["Hammer", ],
 	["Trumpet", "Harp", "Trident", "Helmet", "Sword", "Potery", "Scroll", "S"],
 	["Army", "Secret agent", "X-Ray"]
 ]
