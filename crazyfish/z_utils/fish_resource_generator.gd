@@ -6,8 +6,17 @@ const FISH_NAMES = [
 	["Seahorse", "Ray", "Betta", "Goby", "Jellyfish"],
 	["Shark", "Piranha", "Barracuda", "Viperfish", "Lamprey"]
 ]
+
+const EXCLUSIVE_FISH_NAMES = [ #### ONLY CRAZY_FISH RARITY
+	["Mermaid"],
+	["Alien"],
+	["Kraken"]
+]
+
 const PREFIXES = [
-	["Triangle", "Square", "Wheel", "", "Royal", "Ancien"]
+	["Hammer", "Wheel", "Chair",  "Burger", "Dynamite",  "Toilet"],
+	["Trumpet", "Harp", "Trident", "Helmet", "Sword", "Potery", "Scroll", "S"],
+	["Army", "Secret agent", "X-Ray"]
 ]
 
 func _run():

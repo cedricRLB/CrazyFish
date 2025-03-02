@@ -15,7 +15,7 @@ func roll_multiple() -> Dictionary:
 	var return_dict = {}
 	for i in 1000:
 		var rarity : Rarity = roll_rarity()
-		var fish: Fish = roll_fish(rarity)
+		var fish: FishParam = roll_fish(rarity)
 		var rank: Rank = roll_rank()
 		if return_dict.has(fish.name):
 			if(return_dict[fish.name].has(rank.name)):
@@ -31,7 +31,7 @@ func roll_multiple() -> Dictionary:
 
 func roll() -> String:
 	var rarity : Rarity = roll_rarity()
-	var fish: Fish = roll_fish(rarity)
+	var fish: FishParam = roll_fish(rarity)
 	var rank: Rank = roll_rank()
 	fish.set_rank(rank)
 	if fish == null || rank == null:
@@ -51,7 +51,7 @@ func roll_rarity() -> Rarity:
 	print("error rarity rng")
 	return ODDS_GEN.RARITIES.front()
 
-func roll_fish(p_rarity: Rarity) -> Fish:
+func roll_fish(p_rarity: Rarity) -> FishParam:
 	var roll_result = randf()
 	var odd_count = 0.0
 	return p_rarity.fishs.pick_random()
