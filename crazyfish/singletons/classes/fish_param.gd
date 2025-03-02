@@ -1,6 +1,8 @@
-class_name Fish
+class_name FishParam
 
-var name: String = "blank"
+var id: int
+var name: String = ""
+var description: String = ""
 var revenue: float = 1.0
 var texture: String
 

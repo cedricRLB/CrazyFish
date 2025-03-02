@@ -20,6 +20,7 @@ config/icon="res://icon_CF.png"
 
 GLOB_SAVE="*res://singletons/global_saver.gd"
 ODDS_GEN="*res://singletons/odds_generator.gd"
+FISHS_GEN="*res://singletons/fish_generator.gd"
 
 [display]
 
