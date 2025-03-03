@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="Trait" load_steps=2 format=3 uid="uid://bkyvs46pryhxh"]
 
-[ext_resource type="Script" path="res://singletons/resources/traits/class/trait.gd" id="1_lyoup"]
+[ext_resource type="Script" uid="uid://drdbs8k13qpp0" path="res://singletons/resources/traits/class/trait.gd" id="1_lyoup"]
 
 [resource]
 script = ExtResource("1_lyoup")
 name = "shiny"
-revenue_multiplicator = 1.4
+revenue_multiplicator = 6.0
 path_particles = ""
 odd = 0.005
 max_luck_odd = 0.015

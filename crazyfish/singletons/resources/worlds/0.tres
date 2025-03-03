@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="World" load_steps=2 format=3 uid="uid://rf6apcm7gg7f"]
 
-[ext_resource type="Script" path="res://singletons/resources/worlds/class/world.gd" id="1_m0nmt"]
+[ext_resource type="Script" uid="uid://gl6rc4k68kbo" path="res://singletons/resources/worlds/class/world.gd" id="1_m0nmt"]
 
 [resource]
 script = ExtResource("1_m0nmt")

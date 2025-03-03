@@ -2,8 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Définition des états initiaux et finaux
-etat_a = np.array([0.58, 0.21, 0.109, 0.06, 0.028, 0.012, 0.001])
-etat_b = np.array([0.25, 0.24, 0.2, 0.15, 0.1, 0.05, 0.01])
+etat_a = np.array([0.6, 0.25, 0.1, 0.03, 0.018, 0.002])
+etat_b = np.array([0.15, 0.35, 0.3, 0.13, 0.05, 0.02])
 
 # Nombre d'étapes d'interpolation
 n_steps = 50
@@ -14,7 +14,7 @@ interpolations = [etat_a * (1 - t) + etat_b * t for t in np.linspace(0, 1, n_ste
 # Normalisation pour assurer que la somme reste 1
 interpolations = [arr / arr.sum() for arr in interpolations]
 
-niveau_test = 2
+niveau_test = 0.1
 print(etat_a * (1 - niveau_test) + etat_b * niveau_test)
 
 # Affichage des interpolations

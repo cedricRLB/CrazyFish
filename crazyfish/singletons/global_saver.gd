@@ -62,7 +62,7 @@ func save_inventory():
 	data_file.store_var(fishs_dict)
 	data_file.close()
 
-func add_fish(p_fish: Fish, p_rank: Rank):
+func add_fish(p_fish: FishParam, p_rank: Rank):
 	if fishs_dict.has(p_fish.name):
 		if(fishs_dict[p_fish.name].has(p_rank.name)):
 			fishs_dict[p_fish.name][p_rank.name] += 1
@@ -73,7 +73,7 @@ func add_fish(p_fish: Fish, p_rank: Rank):
 		fishs_dict[p_fish.name][p_rank.name] = 1
 	save_inventory()
 
-func get_fish_amount(p_fish: Fish, p_rank: Rank):
+func get_fish_amount(p_fish: FishParam, p_rank: Rank):
 	if fishs_dict.has(p_fish.name):
 		if(fishs_dict[p_fish.name].has(p_rank.name)):
 			return fishs_dict[p_fish.name][p_rank.name]

@@ -61,7 +61,7 @@ static func compute_actual_rarities_odds():
 		print(r.name + " odd: " + str(computed_odd))
 		total += computed_odd
 	print("TOTAL ODDS : " + str(total))
-	if str(total) != "1":
+	if str(total) != "1.0":
 		push_error("total computed odds does not sum up to 1 but " + str(total))
 
 static func compute_actual_ranks_odds():
@@ -73,7 +73,7 @@ static func compute_actual_ranks_odds():
 		print(r.name + " odd: " + str(computed_odd))
 		total += computed_odd
 	print("TOTAL ODDS : " + str(total))
-	if str(total) != "1":
+	if str(total) != "1.0":
 		push_error("total computed odds does not sum up to 1 but " + str(total))
 
 static func compute_actual_traits_odds():
@@ -85,7 +85,7 @@ static func compute_actual_traits_odds():
 		print(t.name + " odd: " + str(computed_odd))
 		total += computed_odd
 	print("TOTAL ODDS : " + str(total))
-	if str(total) != "1":
+	if str(total) != "1.0":
 		push_error("total computed odds does not sum up to 1 but " + str(total))
 
 static func save():

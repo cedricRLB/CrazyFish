@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FishParam" load_steps=2 format=3 uid="uid://dtrxihvt8yr3x"]
+
+[ext_resource type="Script" uid="uid://deqwyf44i31lm" path="res://singletons/resources/fishs/fish_param.gd" id="1_wcuxl"]
+
+[resource]
+script = ExtResource("1_wcuxl")
+name = "basic fish 2"
+description = "very poor fish that smells very bad"
+revenue = 7.0
+texture = ""
+world_enum_value = 0
+rarity_enum_value = 1
+metadata/_custom_type_script = "uid://deqwyf44i31lm"

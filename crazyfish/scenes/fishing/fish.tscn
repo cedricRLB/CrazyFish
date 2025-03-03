@@ -1,11 +1,17 @@
 [gd_scene load_steps=5 format=3 uid="uid://b3xkfvxvrao4q"]
 
-[ext_resource type="Script" path="res://scenes/fishing/fish.gd" id="1_ynrbo"]
-[ext_resource type="Script" path="res://singletons/classes/fish_param.gd" id="2_2ugad"]
+[ext_resource type="Script" uid="uid://cg73gkpdrjko7" path="res://scenes/fishing/fish.gd" id="1_ynrbo"]
+[ext_resource type="Script" uid="uid://deqwyf44i31lm" path="res://singletons/resources/fishs/fish_param.gd" id="2_2ugad"]
 [ext_resource type="Texture2D" uid="uid://brqqst2iutlde" path="res://icon.svg" id="3_ouf2d"]
 
 [sub_resource type="Resource" id="Resource_puxfp"]
 script = ExtResource("2_2ugad")
+name = ""
+description = ""
+revenue = 1.0
+texture = ""
+world_enum_value = 0
+rarity_enum_value = 0
 
 [node name="Fish" type="Node2D"]
 script = ExtResource("1_ynrbo")

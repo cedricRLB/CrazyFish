@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Rank" load_steps=2 format=3 uid="uid://dvix0divpd3no"]
 
-[ext_resource type="Script" path="res://singletons/resources/ranks/class/rank.gd" id="1_dmfep"]
+[ext_resource type="Script" uid="uid://cyhjed47nf4b" path="res://singletons/resources/ranks/class/rank.gd" id="1_dmfep"]
 
 [resource]
 script = ExtResource("1_dmfep")

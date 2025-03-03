@@ -5,25 +5,24 @@ extends Node
 var odds_array = []
 
 ############ Rarities
-enum RARITIES_NAMES {COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, INSANE, CRAZY_MAD}
+enum RARITIES_NAMES {BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY}
 
-var COMMON: Rarity = load("res://singletons/resources/rarities/common.tres")
-var UNCOMMON: Rarity = load("res://singletons/resources/rarities/uncommon.tres")
-var RARE: Rarity = load("res://singletons/resources/rarities/rare.tres")
-var EPIC: Rarity = load("res://singletons/resources/rarities/epic.tres")
-var LEGENDARY: Rarity = load("res://singletons/resources/rarities/legendary.tres")
-var INSANE: Rarity = load("res://singletons/resources/rarities/insane.tres")
-var CRAZY_MAD: Rarity = load("res://singletons/resources/rarities/crazy_mad.tres")
+var BASIC: Rarity = load("uid://bdnj4e5g3hjsp")
+var SILLY: Rarity = load("uid://cmenlxfkprdr5")
+var RARE: Rarity = load("uid://cqnpvc87160ok")
+var BIZARRE: Rarity = load("uid://dsil1n6ujngjk")
+var STAR: Rarity = load("uid://brdv0sv6vv4rt")
+var CRAZY: Rarity = load("uid://cgwgpchxvr0ex")
 
-var RARITIES = [COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, INSANE, CRAZY_MAD]
+var RARITIES = [BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY]
 ###########
 
 ########### Ranks
-var I: Rank = load("res://singletons/resources/ranks/I.tres")
-var II: Rank = load("res://singletons/resources/ranks/II.tres")
-var III: Rank = load("res://singletons/resources/ranks/III.tres")
-var IV: Rank = load("res://singletons/resources/ranks/IV.tres")
-var V: Rank = load("res://singletons/resources/ranks/V.tres")
+var I: Rank = load("uid://qjhlcd3dly0i")
+var II: Rank = load("uid://c8hoqc7llma2h")
+var III: Rank = load("uid://cuh626vlnmj7n")
+var IV: Rank = load("uid://ucmfqqhdbujw")
+var V: Rank = load("uid://dvix0divpd3no")
 
 var RANKS = [I, II, III, IV, V]
 ###########
@@ -31,30 +30,30 @@ var RANKS = [I, II, III, IV, V]
 ########### Worlds
 enum WORLDS_NAMES {LIGHTHOUSE, ATLANTIS, NUCLEAR_SEA}
 
-var LIGHTHOUSE: World = load("res://singletons/resources/worlds/0_lighthouse.tres")
-var ATLANTIS: World = load("res://singletons/resources/worlds/1_atlantis.tres")
-var NUCLEAR_SEA: World = load("res://singletons/resources/worlds/2_nuclear_sea.tres")
+var LIGHTHOUSE: World = load("uid://rf6apcm7gg7f")
+var ATLANTIS: World = load("uid://dwfqafkmij4m4")
+var NUCLEAR_SEA: World = load("uid://ded1egj67yh76")
 
 var WORLDS: Array[World] = [LIGHTHOUSE, ATLANTIS, NUCLEAR_SEA]
 ###########
 
 ########### Traits
-enum TRAITS_NAMES {NONE, STINKY, SHINY, GOLD, GLITTERY}
+enum TRAITS_NAMES {NONE, STINKY, SHINY, GOLD, RAINBOW}
 
-var NONE: Trait = load("res://singletons/resources/traits/none.tres")
-var STINKY: Trait = load("res://singletons/resources/traits/stinky.tres")
-var SHINY: Trait = load("res://singletons/resources/traits/shiny.tres")
-var GOLD: Trait = load("res://singletons/resources/traits/gold.tres")
-var GLITTERY: Trait = load("res://singletons/resources/traits/glittery.tres")
+var NONE: Trait = load("uid://cpuhdfs3ox6q4")
+var STINKY: Trait = load("uid://cab4nwk3m1888")
+var SHINY: Trait = load("uid://bkyvs46pryhxh")
+var GOLD: Trait = load("uid://dj71nrducrs7t")
+var RAINBOW: Trait = load("uid://ckpvr8ciuiiiw")
 
-var TRAITS = [NONE, STINKY, SHINY, GOLD, GLITTERY]
+var TRAITS = [NONE, STINKY, SHINY, GOLD, RAINBOW]
 ###########
 
 var LUCKS
 
 var INVENTORY
 
-var CURRENT_WORLD = null
+var CURRENT_WORLD = LIGHTHOUSE
 
 func _ready() -> void:
 	LUCKS = Lucks.new()

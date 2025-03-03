@@ -7,7 +7,7 @@ static var fishs: Dictionary = {}
 static func _init() -> void:
 	read()
 
-static func add_fish(p_fish: Fish):
+static func add_fish(p_fish: FishParam):
 	if p_fish && p_fish.rank !=null && p_fish.rarity != null:
 		var key_string = p_fish.rarity.name + "_" + p_fish.name + "_" + p_fish.rank.name
 		if fishs.has(key_string):
@@ -18,7 +18,7 @@ static func add_fish(p_fish: Fish):
 	else:
 		push_error("Add_fish in inventory error; fish, fish's rank or rarity is null")
 
-static func get_fish_amount(p_fish: Fish):
+static func get_fish_amount(p_fish: FishParam):
 	if p_fish && p_fish.rank !=null && p_fish.rarity != null:
 		var rarity_level = fishs.get_or_add(p_fish.rarity.name, {})
 		var fish_level = rarity_level.get_or_add(p_fish.name, {})

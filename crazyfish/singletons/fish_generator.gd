@@ -1,25 +1,31 @@
 extends Node
 
-var fishs_params = {
-}
+signal init_finished
 
-var FISHS_BY_WORLD = {
-	ODDS_GEN.LIGHTHOUSE: { # ID 100000+
-		ODDS_GEN.COMMON:1
-	},
-	ODDS_GEN.ATLANTIS: { # ID 200000+
-		
-	},
-	ODDS_GEN.NUCLEAR_SEA: { # ID 300000+
-		
-	}
-}
+var fish_resources = [
+]
+
+var FISHS_DIRECTORIES = [
+	"res://singletons/resources/fishs/0",
+	"res://singletons/resources/fishs/1",
+	"res://singletons/resources/fishs/2"
+]
 
 func _init() -> void:
-	generate_fish_params()
+	await load_all_fish_resources()
+	init_finished.emit()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func generate_fish_params() -> void:
-	for world in FISHS_BY_WORLD:
-		for i in FISHS_BY_WORLD[world]:
-			print(i)
+func load_all_fish_resources():
+	for path in FISHS_DIRECTORIES:
+		var dir = DirAccess.open(path)
+		if dir:
+			dir.list_dir_begin()
+			var file_name = dir.get_next()
+			while file_name != "":
+				if file_name.ends_with(".tres"):
+					var fish_resource = load(path + "/" + file_name)
+					fish_resource.initialize()
+					fish_resources.append(fish_resource)
+				file_name = dir.get_next()
+				
+			dir.list_dir_end()

@@ -12,7 +12,7 @@ static var computed_odd_sum: float = 0.0
 
 var computed_odd: float = 0.0
 
-var fishs = []
+var fishs_by_world = {}
 
 func _init():
 	pass
@@ -20,13 +20,14 @@ func _init():
 func set_computed_odd(p_odd: float):
 	computed_odd = p_odd
 
-func add_fish(obj_fish: Fish):
-	fishs.push_back(obj_fish)
+func add_fish(obj_fish: FishParam):
+	if fishs_by_world.has(obj_fish.world_of_origin):
+		fishs_by_world[obj_fish.world_of_origin].push_back(obj_fish)
+	else:
+		fishs_by_world[obj_fish.world_of_origin] = [obj_fish]
 
-func get_total_fish_odds():
-	if fishs.size() == 0:
-		return 1
-	var ret = 0.0
-	for i in fishs:
-		ret += i.odd
-	return ret
+func get_fishs():
+	if fishs_by_world.has(ODDS_GEN.CURRENT_WORLD):
+		return fishs_by_world[ODDS_GEN.CURRENT_WORLD]
+	printerr(name + " rarity contains no definition for world " + ODDS_GEN.CURRENT_WORLD.name)
+	return null

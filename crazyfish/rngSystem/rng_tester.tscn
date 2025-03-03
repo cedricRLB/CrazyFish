@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ccx48pq4nim3x"]
 
-[ext_resource type="Script" path="res://rngSystem/rng_tester.gd" id="1_j2tg1"]
+[ext_resource type="Script" uid="uid://dodt2ojaqjvwl" path="res://rngSystem/rng_tester.gd" id="1_j2tg1"]
 
 [node name="RngTester" type="Control"]
 layout_mode = 3
