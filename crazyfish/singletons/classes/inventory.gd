@@ -9,7 +9,7 @@ static func _init() -> void:
 
 static func add_fish(p_fish: FishParam):
 	if p_fish && p_fish.rank !=null && p_fish.rarity != null:
-		var key_string = p_fish.rarity.name + "_" + p_fish.name + "_" + p_fish.rank.name
+		var key_string = p_fish
 		if fishs.has(key_string):
 			fishs[key_string]+= 1
 		else:

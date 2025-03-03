@@ -1,9 +1,5 @@
 extends Node
 
-
-
-var odds_array = []
-
 ############ Rarities
 enum RARITIES_NAMES {BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY}
 
