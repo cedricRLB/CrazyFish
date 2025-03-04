@@ -92,6 +92,7 @@ static func save():
 	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	data_file.store_var(luck_rarity_level)
 	data_file.store_var(luck_rank_level)
+	data_file.store_var(luck_trait_level)
 	data_file.close()
 
 static func read():
@@ -102,11 +103,15 @@ static func read():
 		
 		luck_rarity_level = data_file.get_var()
 		luck_rank_level = data_file.get_var()
+		luck_trait_level = data_file.get_var()
 		
 		if luck_rarity_level > luck_rarity_level_max:
 			luck_rarity_level = luck_rarity_level_max
 		
 		if luck_rank_level > luck_rank_level_max:
 			luck_rank_level = luck_rank_level_max
+		
+		if luck_trait_level > luck_trait_level_max:
+			luck_trait_level = luck_trait_level_max
 		
 		data_file.close()

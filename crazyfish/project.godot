@@ -10,11 +10,13 @@ config_version=5
 
 [application]
 
-config/name="CrazyFish"
+config/name="Crazy Fish"
 config/version="0.1"
 run/main_scene="res://main/main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Crazy Fish"
 config/features=PackedStringArray("4.4", "Mobile")
-config/icon="res://icon_CF.png"
+config/icon="uid://qw02c6rcigdu"
 
 [autoload]
 

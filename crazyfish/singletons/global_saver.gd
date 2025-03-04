@@ -1,105 +1,13 @@
 extends Node
 
-const SAVE_PATH = "user://CrazyFishData.save"
-const SAVE_INVENTORY_PATH = "user://CrazyFishInventory.save"
-
-signal inventory_fetched
-signal data_fetched
-
-var save_dict = {
-	"opt_sfx" : true,
-	"opt_music" : true,
-	"is_google_user" : false
-}
-
-var fishs_dict = {
-	
-}
-
-var has_ad_block = null;
-
 const range_letters = ["", "K", "M", "B", "T"]
 
 func _ready():
-	read()
-	read_inventory()
-
-func get_luck_rarity():
-	if save_dict["luck_rarity_level"]:
-		return save_dict["luck_rarity_level"]
-	else:
-		return 0
-
-func read():
-	if not FileAccess.file_exists(SAVE_PATH):
-		save()
-	else:
-		var data_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-		save_dict = data_file.get_var()
-		
-		data_file.close()
-		data_fetched.emit()
-		print(save_dict)
-
-func save():
-	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	data_file.store_var(save_dict)
-	data_file.close()
-
-
-func read_inventory():
-	if not FileAccess.file_exists(SAVE_INVENTORY_PATH):
-		save_inventory()
-	else:
-		var data_file = FileAccess.open(SAVE_INVENTORY_PATH, FileAccess.READ)
-		fishs_dict = data_file.get_var()
-		
-		data_file.close()
-		inventory_fetched.emit()
-
-func save_inventory():
-	var data_file = FileAccess.open(SAVE_INVENTORY_PATH, FileAccess.WRITE)
-	data_file.store_var(fishs_dict)
-	data_file.close()
-
-func add_fish(p_fish: FishParam, p_rank: Rank):
-	if fishs_dict.has(p_fish.name):
-		if(fishs_dict[p_fish.name].has(p_rank.name)):
-			fishs_dict[p_fish.name][p_rank.name] += 1
-		else:
-			fishs_dict[p_fish.name][p_rank.name] = 1
-	else:
-		fishs_dict[p_fish.name] = {}
-		fishs_dict[p_fish.name][p_rank.name] = 1
-	save_inventory()
-
-func get_fish_amount(p_fish: FishParam, p_rank: Rank):
-	if fishs_dict.has(p_fish.name):
-		if(fishs_dict[p_fish.name].has(p_rank.name)):
-			return fishs_dict[p_fish.name][p_rank.name]
-	return 0
-
-func setScore(p_score):
-	if(typeof(p_score) != TYPE_INT):
-		p_score = int(p_score)
-	if save_dict["best_score"] < p_score:
-		save_dict["best_score"] = p_score
-		#TODO
-		#GPSS.submitScore(p_score)
-		save()
-
-
-func get_score():
-	return save_dict["best_score"]
-
-
-func set_google_user(is_google_user):
-	save_dict["is_google_user"] = is_google_user
-	
+	pass
 
 func convert_to_metric_string(int_score):
-	var rangee = 0
-	return rec_number_range(int_score, rangee)
+	var _range = 0
+	return rec_number_range(int_score, _range)
 
 
 func rec_number_range(int_score, p_range):

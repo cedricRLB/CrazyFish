@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Visitor" load_steps=2 format=3 uid="uid://mxviggtixfel"]
+
+[ext_resource type="Script" uid="uid://c3oheulhn320x" path="res://singletons/resources/visitor/class/visitor.gd" id="1_33qgs"]
+
+[resource]
+script = ExtResource("1_33qgs")
+name = ""
+revenue_multiplicator = 2.0
+odd = 0.1
+max_luck_odd = 0.3
+metadata/_custom_type_script = "uid://c3oheulhn320x"

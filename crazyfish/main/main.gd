@@ -1,15 +1,14 @@
 extends Control
 
-var loading_screen_scene = preload("res://loadingScreen/LoadingScreen.tscn")
+var shop = preload("res://loadingScreen/LoadingScreen.tscn")
 
 var old_actual_scene = null
 var actual_scene_instance = null
 
 
 func _ready():
-	#AudioManager.killMusics()
-	actual_scene_instance = loading_screen_scene.instantiate()
-	self.add_child(actual_scene_instance)
+	%LoadingScreen.show()
+	
 
 
 func switch_to_scene(scene_name):

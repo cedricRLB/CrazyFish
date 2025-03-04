@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b3xkfvxvrao4q"]
 
 [ext_resource type="Script" uid="uid://cg73gkpdrjko7" path="res://scenes/fishing/fish.gd" id="1_ynrbo"]
-[ext_resource type="Resource" uid="uid://biehu1i8icjl0" path="res://singletons/resources/fishs/0/fish1.tres" id="2_ht4m7"]
+[ext_resource type="Resource" path="res://singletons/resources/fishs/0/fish1.tres" id="2_ht4m7"]
 [ext_resource type="Texture2D" uid="uid://brqqst2iutlde" path="res://icon.svg" id="3_ouf2d"]
 
 [node name="Fish" type="Node2D"]

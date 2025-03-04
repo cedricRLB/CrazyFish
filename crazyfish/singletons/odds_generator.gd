@@ -14,6 +14,8 @@ var RARITIES = [BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY]
 ###########
 
 ########### Ranks
+enum RANKS_NAMES {I, II, III, IV, V}
+
 var I: Rank = load("uid://qjhlcd3dly0i")
 var II: Rank = load("uid://c8hoqc7llma2h")
 var III: Rank = load("uid://cuh626vlnmj7n")
@@ -45,7 +47,21 @@ var RAINBOW: Trait = load("uid://ckpvr8ciuiiiw")
 var TRAITS = [NONE, STINKY, SHINY, GOLD, RAINBOW]
 ###########
 
+########### VISITORS
+enum VISITORS_NAMES {TIER1, TIER2, TIER3, TIER4, TIER5}
+
+var TIER1: Visitor = load("uid://rp6rpdvbcvmr")
+var TIER2: Visitor = load("uid://xe21wadtp725")
+var TIER3: Visitor = load("uid://mxviggtixfel")
+var TIER4: Visitor = load("uid://i3wqrlu7xt")
+var TIER5: Visitor = load("uid://m87nkbkhrnt")
+
+var VISITORS = [TIER1, TIER2, TIER3, TIER4, TIER5]
+###########
+
 var LUCKS
+
+var SHOP_LUCKS
 
 var INVENTORY
 
@@ -53,6 +69,7 @@ var CURRENT_WORLD = LIGHTHOUSE
 
 func _ready() -> void:
 	LUCKS = Lucks.new()
+	SHOP_LUCKS = ShopLucks.new()
 	INVENTORY = Inventory.new()
 
 func set_world():
