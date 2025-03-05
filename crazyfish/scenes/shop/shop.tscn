@@ -1,5 +1,38 @@
-[gd_scene format=3 uid="uid://bdeg1kpc1dnie"]
+[gd_scene load_steps=3 format=3 uid="uid://bdeg1kpc1dnie"]
+
+[ext_resource type="PackedScene" uid="uid://cjrmym5y7p278" path="res://scenes/shop/UpgradesPanel.tscn" id="1_100s2"]
+[ext_resource type="PackedScene" uid="uid://6qiwm8xfwy3u" path="res://scenes/shop/visitors_panel.tscn" id="2_qaxay"]
 
 [node name="Shop" type="Control"]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="upgrades_placeholder" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="UpgradesPanel" parent="upgrades_placeholder" instance=ExtResource("1_100s2")]
+layout_mode = 1
+offset_right = 900.0
+
+[node name="visitors_placeholder" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VisitorsPanel" parent="visitors_placeholder" instance=ExtResource("2_qaxay")]
+layout_mode = 1
+offset_bottom = 300.0

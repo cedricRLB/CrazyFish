@@ -23,6 +23,7 @@ config/icon="uid://qw02c6rcigdu"
 GLOB_SAVE="*res://singletons/global_saver.gd"
 ODDS_GEN="*res://singletons/odds_generator.gd"
 FISHS_GEN="*res://singletons/fish_generator.gd"
+SCENE_MANAGER="*res://singletons/scene_manager.gd"
 
 [display]
 
@@ -30,6 +31,8 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/window_width_override=960
 window/size/window_height_override=540
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [rendering]
