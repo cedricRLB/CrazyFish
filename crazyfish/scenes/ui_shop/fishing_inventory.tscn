@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsjhmwyj684bj"]
+
+[ext_resource type="FontFile" uid="uid://6akp35hxdxdt" path="res://Robot_Font.otf" id="1_xt85i"]
+
+[sub_resource type="Theme" id="Theme_lntth"]
+default_font = ExtResource("1_xt85i")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt85i"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lntth"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0, 0, 0, 1)
+border_width_top = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_xt85i"]
+default_font = ExtResource("1_xt85i")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_xt85i")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_lntth")
+
+[node name="FishingInventory" type="Control"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10748, 0.10748, 0.10748, 1)
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 89.0
+grow_horizontal = 2
+theme = SubResource("Theme_lntth")
+theme_override_font_sizes/font_size = 40
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_xt85i")
+theme_override_colors/font_unselected_color = Color(0.694118, 0.694118, 0.694118, 1)
+theme_override_colors/font_selected_color = Color(0.694118, 0.694118, 0.694118, 1)
+theme_override_font_sizes/font_size = 25
+tab_alignment = 1
+current_tab = 0
+
+[node name="Fishing rods" type="Control" parent="TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Hooks" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Baits" type="Control" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
