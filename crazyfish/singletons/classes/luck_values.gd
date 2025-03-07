@@ -2,6 +2,10 @@ class_name Lucks
 
 const SAVE_PATH = "user://CrazyFishLuckData.save"
 
+static var equiped_fishing_rod: FishingItem
+static var equiped_bait: FishingItem
+static var equiped_hook: FishingItem
+
 const luck_rarity_level_max: int = 50
 const luck_rank_level_max: int = 50
 const luck_trait_level_max: int = 50
@@ -16,26 +20,28 @@ static var luck_trait_level_temp: int = 0
 
 static func _init() -> void:
 	read()
-	compute_actual_rarities_odds()
-	compute_actual_ranks_odds()
-	compute_actual_traits_odds()
 
-static func increment_luck(property: StringName) -> bool:
-	match property:
-		"rarity":
-			luck_rarity_level += 1
-			compute_actual_rarities_odds()
-		"rank":
-			luck_rank_level += 1
-			compute_actual_ranks_odds()
-		"trait":
-			luck_trait_level += 1
-			compute_actual_traits_odds()
-		_:
-			print("invalid property " + property + " on function luck_values::increment_luck()")
-			return false
-	save()
-	return true
+static func set_item_in_inventory(item: FishingItem):
+	if item:
+		match item.item_type:
+			0: equiped_fishing_rod = item
+			1: equiped_bait = item
+			2: equiped_hook = item
+		compute_odds_after_change()
+
+static func compute_luck_levels():
+	luck_rarity_level = 0
+	luck_rank_level = 0
+	luck_trait_level = 0
+	compute_luck_for_item(equiped_fishing_rod)
+	compute_luck_for_item(equiped_bait)
+	compute_luck_for_item(equiped_hook)
+
+static func compute_luck_for_item(item: FishingItem):
+	if item:
+		luck_rarity_level += item.rarity_luck_stat
+		luck_rank_level += item.rank_luck_stat
+		luck_trait_level += item.trait_luck_stat
 
 static func compute_luck_for_rarity(p_rarity : Rarity):
 	var alpha = (float(luck_rarity_level) + float(luck_rarity_level_temp)) / float(luck_rarity_level_max )
@@ -90,9 +96,9 @@ static func compute_actual_traits_odds():
 
 static func save():
 	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	data_file.store_var(luck_rarity_level)
-	data_file.store_var(luck_rank_level)
-	data_file.store_var(luck_trait_level)
+	data_file.store_var(equiped_fishing_rod)
+	data_file.store_var(equiped_bait)
+	data_file.store_var(equiped_hook)
 	data_file.close()
 
 static func read():
@@ -101,17 +107,14 @@ static func read():
 	else:
 		var data_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 		
-		luck_rarity_level = data_file.get_var()
-		luck_rank_level = data_file.get_var()
-		luck_trait_level = data_file.get_var()
-		
-		if luck_rarity_level > luck_rarity_level_max:
-			luck_rarity_level = luck_rarity_level_max
-		
-		if luck_rank_level > luck_rank_level_max:
-			luck_rank_level = luck_rank_level_max
-		
-		if luck_trait_level > luck_trait_level_max:
-			luck_trait_level = luck_trait_level_max
+		equiped_fishing_rod = data_file.get_var()
+		equiped_bait = data_file.get_var()
+		equiped_hook = data_file.get_var()
 		
 		data_file.close()
+
+static func compute_odds_after_change():
+	compute_luck_levels()
+	compute_actual_rarities_odds()
+	compute_actual_ranks_odds()
+	compute_actual_traits_odds()

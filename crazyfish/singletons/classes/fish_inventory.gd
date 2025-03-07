@@ -1,6 +1,6 @@
 class_name Inventory
 
-const SAVE_PATH = "user://inventory/"
+const SAVE_PATH = "user://inventory.save"
 
 static var fishs: Dictionary = {}
 

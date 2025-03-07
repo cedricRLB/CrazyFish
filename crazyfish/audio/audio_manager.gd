@@ -6,7 +6,7 @@ func play_SFX(str_stream, p_pitch_scale = null) -> void:
 	var instance = AudioStreamPlayer2D.new()
 	instance.stream = load(str_stream)
 	add_child(instance)
-	if !GS.save_dict["opt_sfx"]:
+	if !GLOB_SAVE.save_dict["opt_sfx"]:
 		instance.volume_db = -80
 	if p_pitch_scale != null:
 		instance.pitch_scale = p_pitch_scale
@@ -16,7 +16,7 @@ func play_music(str_stream, p_pitch_scale = null) -> void:
 	var instance = AudioStreamPlayer2D.new()
 	instance.stream = load(str_stream)
 	add_child(instance)
-	if !GS.save_dict["opt_music"]:
+	if !GLOB_SAVE.save_dict["opt_music"]:
 		instance.volume_db = -80
 	if p_pitch_scale != null:
 		instance.pitch_scale = p_pitch_scale

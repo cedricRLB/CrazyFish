@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishingItem" load_steps=2 format=3 uid="uid://dycm8p76s7pfd"]
+
+[ext_resource type="Script" uid="uid://budqke56a7pr6" path="res://singletons/resources/fishing_items/fishing_items.gd" id="1_uvsds"]
+
+[resource]
+script = ExtResource("1_uvsds")
+name = "Basic fishing rod"
+description = "The first one #noob"
+possesed = true
+locked = false
+price = 0
+item_type = 0
+rarity_luck_stat = 0
+rank_luck_stat = 0
+trait_luck_stat = 0
+metadata/_custom_type_script = "uid://budqke56a7pr6"

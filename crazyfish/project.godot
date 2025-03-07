@@ -23,6 +23,8 @@ GLOB_SAVE="*res://singletons/global_saver.gd"
 ODDS_GEN="*res://singletons/odds_generator.gd"
 FISHS_GEN="*res://singletons/fish_generator.gd"
 SCENE_MANAGER="*res://singletons/scene_manager.gd"
+AUDIO_MANAGER="*res://audio/audio_manager.gd"
+ITEMS_GEN="*res://singletons/item_generator.gd"
 
 [display]
 

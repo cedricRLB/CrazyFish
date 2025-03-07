@@ -23,7 +23,7 @@ func load_all_fish_resources():
 			var file_name = dir.get_next()
 			while file_name != "":
 				if file_name.ends_with(".tres"):
-					var fish_resource = load(BASE_DIR + path_extra + "/" + file_name)
+					var fish_resource: FishParam = load(BASE_DIR + path_extra + "/" + file_name)
 					var _RID = str(fish_resource.world_enum_value) + "_" +str(fish_resource.rarity_enum_value) + "_" + str(file_name)
 					fish_resource.initialize(_RID)
 					if fish_resources.has(_RID):
