@@ -59,7 +59,7 @@ var TIER5: Visitor = load("uid://m87nkbkhrnt")
 var VISITORS = [TIER1, TIER2, TIER3, TIER4, TIER5]
 ###########
 
-var LUCKS
+var LUCKS = Lucks.new()
 
 var SHOP_LUCKS
 
@@ -68,7 +68,6 @@ var INVENTORY
 var CURRENT_WORLD = LIGHTHOUSE
 
 func _ready() -> void:
-	LUCKS = Lucks.new()
 	SHOP_LUCKS = ShopLucks.new()
 	INVENTORY = Inventory.new()
 

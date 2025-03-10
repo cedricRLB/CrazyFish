@@ -1,24 +1,28 @@
-[gd_scene load_steps=6 format=3 uid="uid://dsjhmwyj684bj"]
+[gd_scene load_steps=7 format=3 uid="uid://dsjhmwyj684bj"]
 
-[ext_resource type="FontFile" uid="uid://6akp35hxdxdt" path="res://Robot_Font.otf" id="1_xt85i"]
+[ext_resource type="Script" uid="uid://8wsklhnx6jit" path="res://scenes/ui_shop/fishing_inventory.gd" id="1_lntth"]
+[ext_resource type="FontFile" uid="uid://dbdj67d43pdyw" path="res://Robot_Font.otf" id="1_xt85i"]
 
 [sub_resource type="Theme" id="Theme_lntth"]
 default_font = ExtResource("1_xt85i")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt85i"]
-bg_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lntth"]
-content_margin_left = 10.0
-content_margin_right = 10.0
+content_margin_left = 15.0
+content_margin_right = 15.0
 bg_color = Color(0, 0, 0, 1)
-border_width_top = 3
+border_width_top = 4
 border_color = Color(1, 1, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2eb3"]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="Theme" id="Theme_xt85i"]
 default_font = ExtResource("1_xt85i")
-TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_xt85i")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_lntth")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_o2eb3")
 
 [node name="FishingInventory" type="Control"]
 custom_minimum_size = Vector2(500, 0)
@@ -29,6 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
+script = ExtResource("1_lntth")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -64,19 +69,54 @@ theme = SubResource("Theme_xt85i")
 theme_override_colors/font_unselected_color = Color(0.694118, 0.694118, 0.694118, 1)
 theme_override_colors/font_selected_color = Color(0.694118, 0.694118, 0.694118, 1)
 theme_override_font_sizes/font_size = 25
-tab_alignment = 1
 current_tab = 0
 
 [node name="Fishing rods" type="Control" parent="TabContainer"]
 layout_mode = 2
 metadata/_tab_index = 0
 
+[node name="FRContainer" type="ScrollContainer" parent="TabContainer/Fishing rods"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FRList" type="VBoxContainer" parent="TabContainer/Fishing rods/FRContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="Hooks" type="Control" parent="TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
+[node name="HContainer" type="ScrollContainer" parent="TabContainer/Hooks"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HList" type="VBoxContainer" parent="TabContainer/Hooks/HContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="Baits" type="Control" parent="TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[node name="BContainer" type="ScrollContainer" parent="TabContainer/Baits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BList" type="VBoxContainer" parent="TabContainer/Baits/BContainer"]
+unique_name_in_owner = true
+layout_mode = 2

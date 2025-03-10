@@ -4,12 +4,13 @@
 
 [resource]
 script = ExtResource("1_kfhgt")
-name = ""
-description = ""
-possesed = false
+name = "Nothing"
+description = "A great taste of fresh air"
+possesed = true
 locked = false
+equiped = true
 price = 0
-item_type = 0
+item_type = 1
 rarity_luck_stat = 0
 rank_luck_stat = 0
 trait_luck_stat = 0

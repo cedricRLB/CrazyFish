@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FishingItem" load_steps=2 format=3 uid="uid://kch8o1gpngue"]
+
+[ext_resource type="Script" uid="uid://budqke56a7pr6" path="res://singletons/resources/fishing_items/fishing_items.gd" id="1_8uqlm"]
+
+[resource]
+script = ExtResource("1_8uqlm")
+name = "Basic hook"
+description = "A bent piece of tin can that does the trick"
+possesed = true
+locked = false
+equiped = true
+price = 0
+item_type = 2
+rarity_luck_stat = 0
+rank_luck_stat = 0
+trait_luck_stat = 0
+metadata/_custom_type_script = "uid://budqke56a7pr6"

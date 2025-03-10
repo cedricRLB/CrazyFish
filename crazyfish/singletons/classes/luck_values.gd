@@ -24,9 +24,18 @@ static func _init() -> void:
 static func set_item_in_inventory(item: FishingItem):
 	if item:
 		match item.item_type:
-			0: equiped_fishing_rod = item
-			1: equiped_bait = item
-			2: equiped_hook = item
+			0: 
+				if equiped_fishing_rod && equiped_fishing_rod._RID != item._RID:
+					equiped_fishing_rod.set_equiped_to(false)
+				equiped_fishing_rod = item
+			1: 
+				if equiped_bait && equiped_bait._RID != item._RID:
+					equiped_bait.set_equiped_to(false)
+				equiped_bait = item
+			2: 
+				if equiped_hook && equiped_hook._RID != item._RID:
+					equiped_hook.set_equiped_to(false)
+				equiped_hook = item
 		compute_odds_after_change()
 
 static func compute_luck_levels():

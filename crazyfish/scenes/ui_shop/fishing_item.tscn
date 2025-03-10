@@ -1,0 +1,99 @@
+[gd_scene load_steps=4 format=3 uid="uid://6vmw1um3qoej"]
+
+[ext_resource type="Script" uid="uid://dtv2us8gf45xn" path="res://scenes/ui_shop/fishing_item.gd" id="1_0u4a4"]
+[ext_resource type="Resource" uid="uid://in3es74f3tcl" path="res://singletons/resources/fishing_items/baits/bait2.tres" id="2_bku3i"]
+[ext_resource type="FontFile" uid="uid://dbdj67d43pdyw" path="res://Robot_Font.otf" id="2_yqfnh"]
+
+[node name="FishingItem" type="Control"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1420.0
+offset_bottom = -980.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0u4a4")
+fishing_item = ExtResource("2_bku3i")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.325441, 0.325441, 0.325441, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -49.0
+offset_right = 248.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "My item name"
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.196
+anchor_top = 1.0
+anchor_right = 0.764
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_right = -3.05176e-05
+grow_horizontal = 2
+grow_vertical = 0
+text = "Test de description"
+
+[node name="MainButton" type="Button" parent="ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -119.0
+offset_top = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Buy 10000$"
+
+[node name="LockedPanel" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.737255)
+
+[node name="Label" type="Label" parent="LockedPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_yqfnh")
+theme_override_font_sizes/font_size = 40
+text = "LOCKED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="ColorRect/MainButton" to="." method="_on_main_button_pressed"]

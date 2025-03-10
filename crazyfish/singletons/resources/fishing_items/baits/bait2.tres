@@ -5,9 +5,10 @@
 [resource]
 script = ExtResource("1_wlxcg")
 name = "Nugget"
-description = "A single piece of nugget #gedigeda"
+description = "A single piece of nugget #omega"
 possesed = false
-locked = true
+locked = false
+equiped = false
 price = 500
 item_type = 1
 rarity_luck_stat = 1
