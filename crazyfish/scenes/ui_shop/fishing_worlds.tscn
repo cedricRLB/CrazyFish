@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://ykjvuistu8fk"]
+
+[ext_resource type="Script" uid="uid://dkxmcotf8eb6o" path="res://scenes/ui_shop/fishing_worlds.gd" id="1_n8cak"]
+[ext_resource type="FontFile" uid="uid://b1rbmhnuskgiw" path="res://Robot_Font.otf" id="1_vxjf3"]
+
+[sub_resource type="Theme" id="Theme_n8cak"]
+default_font = ExtResource("1_vxjf3")
+
+[node name="fishing_worlds" type="Control"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+script = ExtResource("1_n8cak")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10748, 0.10748, 0.10748, 1)
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 89.0
+grow_horizontal = 2
+theme = SubResource("Theme_n8cak")
+theme_override_font_sizes/font_size = 40
+text = "Maps"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(400, 900)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.117
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -6.36001
+offset_right = -50.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapContainer" type="VBoxContainer" parent="ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 0
+offset_top = 300.0
+offset_right = 300.0
+offset_bottom = 360.0
+rotation = 1.5708
+text = "WORLDS"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

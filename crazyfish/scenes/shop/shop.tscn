@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bdeg1kpc1dnie"]
+[gd_scene load_steps=4 format=3 uid="uid://bdeg1kpc1dnie"]
 
-[ext_resource type="PackedScene" uid="uid://cjrmym5y7p278" path="res://scenes/shop/UpgradesPanel.tscn" id="1_100s2"]
+[ext_resource type="PackedScene" uid="uid://dsjhmwyj684bj" path="res://scenes/ui_shop/fishing_inventory.tscn" id="1_qaxay"]
+[ext_resource type="PackedScene" uid="uid://ykjvuistu8fk" path="res://scenes/ui_shop/fishing_worlds.tscn" id="2_7lxhl"]
 [ext_resource type="PackedScene" uid="uid://6qiwm8xfwy3u" path="res://scenes/shop/visitors_panel.tscn" id="2_qaxay"]
 
 [node name="Shop" type="Control"]
@@ -11,7 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="upgrades_placeholder" type="Control" parent="."]
+[node name="right_placeholder" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -20,9 +21,11 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="UpgradesPanel" parent="upgrades_placeholder" instance=ExtResource("1_100s2")]
+[node name="FishingInventory" parent="right_placeholder" instance=ExtResource("1_qaxay")]
 layout_mode = 1
-offset_right = 900.0
+
+[node name="fishing_worlds" parent="right_placeholder" instance=ExtResource("2_7lxhl")]
+layout_mode = 1
 
 [node name="visitors_placeholder" type="Control" parent="."]
 layout_mode = 1
@@ -34,5 +37,7 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="VisitorsPanel" parent="visitors_placeholder" instance=ExtResource("2_qaxay")]
+visible = false
 layout_mode = 1
+offset_right = -0.0799561
 offset_bottom = 300.0

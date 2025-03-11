@@ -2,7 +2,7 @@ extends Node
 
 var scene_to_load: String = "res://scenes/shop/shop.tscn"
 
-var debug_mode = true
+var debug_mode = false
 
 func _ready():
 	if !debug_mode:

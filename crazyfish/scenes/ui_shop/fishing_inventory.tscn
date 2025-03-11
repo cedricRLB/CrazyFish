@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://dsjhmwyj684bj"]
 
 [ext_resource type="Script" uid="uid://8wsklhnx6jit" path="res://scenes/ui_shop/fishing_inventory.gd" id="1_lntth"]
-[ext_resource type="FontFile" uid="uid://dbdj67d43pdyw" path="res://Robot_Font.otf" id="1_xt85i"]
+[ext_resource type="FontFile" uid="uid://b1rbmhnuskgiw" path="res://Robot_Font.otf" id="1_xt85i"]
 
 [sub_resource type="Theme" id="Theme_lntth"]
 default_font = ExtResource("1_xt85i")
@@ -27,11 +27,9 @@ TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_o2eb3")
 [node name="FishingInventory" type="Control"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 3
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-grow_horizontal = 0
+offset_right = 500.0
 grow_vertical = 2
 script = ExtResource("1_lntth")
 
@@ -59,10 +57,12 @@ horizontal_alignment = 1
 
 [node name="TabContainer" type="TabContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.12
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 130.0
+anchor_bottom = 0.769
+offset_top = 0.399994
+offset_bottom = -0.520081
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_xt85i")
@@ -120,3 +120,109 @@ grow_vertical = 2
 [node name="BList" type="VBoxContainer" parent="TabContainer/Baits/BContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Stats" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 0.769
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.520081
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Stats"]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme = SubResource("Theme_lntth")
+theme_override_font_sizes/font_size = 40
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.224
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = -100.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RareScore" type="Label" parent="Stats/VBoxContainer"]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 2
+size_flags_vertical = 6
+theme = SubResource("Theme_lntth")
+theme_override_font_sizes/font_size = 30
+text = "Rarity"
+
+[node name="RareScoreValue" type="Label" parent="Stats/VBoxContainer/RareScore"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "500"
+
+[node name="RankScore" type="Label" parent="Stats/VBoxContainer"]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 2
+size_flags_vertical = 6
+theme = SubResource("Theme_lntth")
+theme_override_font_sizes/font_size = 30
+text = "Rank"
+
+[node name="RankScoreValue" type="Label" parent="Stats/VBoxContainer/RankScore"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "500"
+
+[node name="TraitScore" type="Label" parent="Stats/VBoxContainer"]
+modulate = Color(0.695503, 0.695503, 0.695503, 1)
+layout_mode = 2
+size_flags_vertical = 6
+theme = SubResource("Theme_lntth")
+theme_override_font_sizes/font_size = 30
+text = "Trait"
+
+[node name="TraitScoreValue" type="Label" parent="Stats/VBoxContainer/TraitScore"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "500"
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+rotation = 1.5708
+text = "INVENTORY"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FishParam" load_steps=2 format=3 uid="uid://bubsb4ovyon01"]
+
+[ext_resource type="Script" uid="uid://deqwyf44i31lm" path="res://singletons/resources/fishs/fish_param.gd" id="1_hh5e4"]
+
+[resource]
+script = ExtResource("1_hh5e4")
+name = "Pizza Fish"
+description = "smells cheezy"
+price = 1.5
+texture = "res://asset/fish_textures/fish1.png"
+world_enum_value = 0
+rarity_enum_value = 2
+metadata/_custom_type_script = "uid://deqwyf44i31lm"

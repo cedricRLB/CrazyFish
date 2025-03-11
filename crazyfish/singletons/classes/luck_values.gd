@@ -37,6 +37,7 @@ static func set_item_in_inventory(item: FishingItem):
 					equiped_hook.set_equiped_to(false)
 				equiped_hook = item
 		compute_odds_after_change()
+		ODDS_GEN.luck_values_changed.emit()
 
 static func compute_luck_levels():
 	luck_rarity_level = 0

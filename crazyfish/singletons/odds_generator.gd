@@ -1,5 +1,7 @@
 extends Node
 
+signal luck_values_changed
+
 ############ Rarities
 enum RARITIES_NAMES {BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY}
 
@@ -71,5 +73,6 @@ func _ready() -> void:
 	SHOP_LUCKS = ShopLucks.new()
 	INVENTORY = Inventory.new()
 
-func set_world():
-	CURRENT_WORLD = LIGHTHOUSE
+func set_world(world: World):
+	CURRENT_WORLD = world
+	SCENE_MANAGER.switch_to_scene(world.scene)
