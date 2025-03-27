@@ -16,7 +16,7 @@ var RARITIES = [BASIC, SILLY, RARE, BIZARRE, STAR, CRAZY]
 ###########
 
 ########### Ranks
-enum RANKS_NAMES {I, II, III, IV, V}
+enum RANKS_NAMES {I = 0, II = 1, III = 2, IV = 3, V = 4}
 
 var I: Rank = load("uid://qjhlcd3dly0i")
 var II: Rank = load("uid://c8hoqc7llma2h")
@@ -28,7 +28,7 @@ var RANKS = [I, II, III, IV, V]
 ###########
 
 ########### Worlds
-enum WORLDS_NAMES {LIGHTHOUSE, ATLANTIS, NUCLEAR_SEA}
+enum WORLDS_NAMES {LIGHTHOUSE = 0, ATLANTIS = 1, NUCLEAR_SEA = 2}
 
 var LIGHTHOUSE: World = load("uid://rf6apcm7gg7f")
 var ATLANTIS: World = load("uid://dwfqafkmij4m4")
@@ -38,7 +38,7 @@ var WORLDS: Array[World] = [LIGHTHOUSE, ATLANTIS, NUCLEAR_SEA]
 ###########
 
 ########### Traits
-enum TRAITS_NAMES {NONE, STINKY, SHINY, GOLD, RAINBOW}
+enum TRAITS_NAMES {NONE = 0, STINKY = 1, SHINY = 2, GOLD = 3, RAINBOW = 4}
 
 var NONE: Trait = load("uid://cpuhdfs3ox6q4")
 var STINKY: Trait = load("uid://cab4nwk3m1888")
@@ -49,29 +49,14 @@ var RAINBOW: Trait = load("uid://ckpvr8ciuiiiw")
 var TRAITS = [NONE, STINKY, SHINY, GOLD, RAINBOW]
 ###########
 
-########### VISITORS
-enum VISITORS_NAMES {TIER1, TIER2, TIER3, TIER4, TIER5}
+var LUCKS: Lucks = Lucks.new()
 
-var TIER1: Visitor = load("uid://rp6rpdvbcvmr")
-var TIER2: Visitor = load("uid://xe21wadtp725")
-var TIER3: Visitor = load("uid://mxviggtixfel")
-var TIER4: Visitor = load("uid://i3wqrlu7xt")
-var TIER5: Visitor = load("uid://m87nkbkhrnt")
+var FISH_INVENTORY: Inventory
 
-var VISITORS = [TIER1, TIER2, TIER3, TIER4, TIER5]
-###########
-
-var LUCKS = Lucks.new()
-
-var SHOP_LUCKS
-
-var INVENTORY
-
-var CURRENT_WORLD = LIGHTHOUSE
+var CURRENT_WORLD: World = LIGHTHOUSE
 
 func _ready() -> void:
-	SHOP_LUCKS = ShopLucks.new()
-	INVENTORY = Inventory.new()
+	FISH_INVENTORY = Inventory.new()
 
 func set_world(world: World):
 	CURRENT_WORLD = world

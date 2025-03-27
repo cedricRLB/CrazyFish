@@ -31,19 +31,22 @@ func roll_multiple() -> Dictionary:
 
 func roll() -> String:
 	var rolled_rarity : Rarity = roll_rarity()
+	
 	var rolled_fish: FishParam = roll_fish(rolled_rarity)
 	var rolled_rank: Rank = roll_rank()
 	var rolled_trait: Trait = roll_trait()
 	
-	var fish_param_instance = FISHS_GEN.get_instance_of_fish(rolled_fish)
-	fish_param_instance.set_rank(rolled_rank)
-	fish_param_instance.set_unique_trait(rolled_trait)
+	var fish_item: FishItem = FishItem.new()
+	fish_item.fish_param = rolled_fish
+	fish_item.fish_rank = rolled_rank
+	fish_item.fish_trait = rolled_trait
+	
+	ODDS_GEN.FISH_INVENTORY.add_fish(fish_item)
 	
 	if rolled_fish == null || rolled_rank == null || rolled_trait == null:
 		print("error")
 		return "error"
-	ODDS_GEN.INVENTORY.add_fish(fish_param_instance)
-	return "you got a [color=blue]" + fish_param_instance.rarity.name + " " + fish_param_instance.name + "[/color] RANK [color=red]" + fish_param_instance.rank.name  + "[/color] [color=purple]" + fish_param_instance.unique_trait.name + "[/color] | 1 in " + str(int(roundf(1/fish_param_instance.get_total_odd())))
+	return "you got a [color=blue]" + fish_item.fish_param.rarity.name + " " + fish_item.fish_param.name + "[/color] RANK [color=red]" + fish_item.fish_rank.name  + "[/color] [color=purple]" + fish_item.fish_trait.name + "[/color] | 1 in " + str(int(roundf(1/fish_item.get_total_odd())))
 
 
 func roll_rarity() -> Rarity:

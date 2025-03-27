@@ -1,8 +1,8 @@
 extends Node
 
-var scene_to_load: String = "res://scenes/shop/shop.tscn"
+var scene_to_load: String = ""
 
-var debug_mode = false
+var debug_mode = true
 
 func _ready():
 	if !debug_mode:
