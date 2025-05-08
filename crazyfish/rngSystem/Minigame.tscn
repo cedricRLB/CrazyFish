@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://dodj8rm3te5gw"]
+
+[ext_resource type="Texture2D" uid="uid://dfcnexasypo7n" path="res://asset/minigame/extended.png" id="1_8e77t"]
+[ext_resource type="Script" uid="uid://datky1mwdnqs2" path="res://rngSystem/minigame.gd" id="1_84lv4"]
+[ext_resource type="Texture2D" uid="uid://cu8s0m1b5pv78" path="res://asset/minigame/extended_over.png" id="2_84lv4"]
+[ext_resource type="Texture2D" uid="uid://dj4e60muui3lf" path="res://asset/minigame/orb_core.png" id="3_tb7v3"]
+[ext_resource type="Texture2D" uid="uid://c2wxuo7p525ju" path="res://asset/minigame/orb_border.png" id="4_ador5"]
+[ext_resource type="PackedScene" uid="uid://cecypj1kpmagh" path="res://rngSystem/minigame_success_slots.tscn" id="6_tb7v3"]
+
+[node name="Minigame" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_84lv4")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+grow_horizontal = 2
+texture = ExtResource("1_8e77t")
+
+[node name="Orb" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(13, 13)
+layout_mode = 1
+anchor_left = 0.1
+anchor_right = 0.857
+offset_left = 47.0
+offset_top = 3.5
+offset_right = 60.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="orb_core" type="TextureRect" parent="Orb"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.5
+offset_right = 6.5
+offset_bottom = 13.0
+texture = ExtResource("3_tb7v3")
+
+[node name="orb_border" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7
+anchor_right = 0.787
+offset_top = 3.5
+offset_right = -0.0500107
+offset_bottom = 16.5
+texture = ExtResource("4_ador5")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+grow_horizontal = 2
+texture = ExtResource("2_84lv4")
+
+[node name="minigame_success_slots" parent="." instance=ExtResource("6_tb7v3")]
+layout_mode = 1
+offset_top = -13.0
+offset_bottom = 0.0

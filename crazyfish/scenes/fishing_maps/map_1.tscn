@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=4 uid="uid://dahnyn2bm6grq"]
 
-[ext_resource type="Texture2D" uid="uid://c7kjmxfmot6sc" path="res://asset/tilemaps/TX Tileset Grass.png" id="1_l5qod"]
+[ext_resource type="Texture2D" uid="uid://cdfajmkfoihdr" path="res://asset/tilemaps/TX Tileset Grass.png" id="1_l5qod"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_a5ah7"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)

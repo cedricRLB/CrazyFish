@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://dsjhmwyj684bj"]
 
 [ext_resource type="Script" uid="uid://8wsklhnx6jit" path="res://scenes/ui_shop/fishing_inventory.gd" id="1_lntth"]
-[ext_resource type="FontFile" uid="uid://b8mnvq05ullaf" path="res://Robot_Font.otf" id="1_xt85i"]
+[ext_resource type="FontFile" uid="uid://b1rbmhnuskgiw" path="res://Robot_Font.otf" id="1_xt85i"]
 
 [sub_resource type="Theme" id="Theme_lntth"]
 default_font = ExtResource("1_xt85i")
