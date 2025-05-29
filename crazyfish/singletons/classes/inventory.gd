@@ -2,19 +2,19 @@ class_name Inventory
 
 const SAVE_PATH = "user://CrazyFishInventoryData.save"
 
-static var fishs_raw: Array[FishItem] = []
+static var items_raw: Array = []
 
 static func _init() -> void:
 	read()
 
-static func add_fish(p_fish: FishItem):
-	fishs_raw.push_back(p_fish)
+static func add_item(p_item):
+	items_raw.push_back(p_item)
 	save()
 
 static func save():
 	var data_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	data_file.store_var(fishs_raw.size())
-	for i in fishs_raw:
+	data_file.store_var(items_raw.size())
+	for i in items_raw:
 		var instance_info : Dictionary = i.get_as_dict()
 		data_file.store_var(instance_info)
 	data_file.close()
@@ -25,13 +25,13 @@ static func read():
 	else:
 		var data_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
 		
-		fishs_raw = []
-		var fishs_amount: int = data_file.get_var()
-		for i in fishs_amount:
-			var fish_info = data_file.get_var()
-			var fish_item: FishItem = dict_to_inst(fish_info)
-			if fish_item:
-				add_fish(fish_item)
+		items_raw = []
+		var items_array: int = data_file.get_var()
+		for i in items_array:
+			var item_info = data_file.get_var()
+			var item = dict_to_inst(item_info)
+			if item:
+				add_item(item)
 		print("INVENTORY CONTENT :")
-		print(fishs_raw)
+		print(items_raw)
 		data_file.close()

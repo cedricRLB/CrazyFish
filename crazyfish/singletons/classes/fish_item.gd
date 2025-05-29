@@ -5,7 +5,6 @@ class_name FishItem
 var fish_RID: String
 var fish_trait: Trait
 var fish_rank: Rank
-var fish_mm_size: int
 
 var rank_enum_value: ODDS_GEN.RANKS_NAMES
 var trait_enum_value: ODDS_GEN.TRAITS_NAMES

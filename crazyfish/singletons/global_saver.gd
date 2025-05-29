@@ -1,5 +1,7 @@
 extends Node
 
+enum ITEM_TYPE {FISH, FISHING_RODS, BAITS, HOOKS}
+
 const range_letters = ["", "K", "M", "B", "T"]
 
 func _ready():

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FishingItem" load_steps=2 format=3 uid="uid://dycm8p76s7pfd"]
 
-[ext_resource type="Script" uid="uid://budqke56a7pr6" path="res://singletons/resources/fishing_items/fishing_items.gd" id="1_uvsds"]
+[ext_resource type="Script" uid="uid://budqke56a7pr6" path="res://singletons/resources/fishing_items/fishing_item.gd" id="1_uvsds"]
 
 [resource]
 script = ExtResource("1_uvsds")
